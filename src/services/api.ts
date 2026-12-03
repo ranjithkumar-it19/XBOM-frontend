@@ -54,6 +54,10 @@ export const api = {
   projects: () => fetchJson<any[]>('/projects'),
   createProject: (body: any) =>
     fetchJson<any>('/projects', { method: 'POST', body: JSON.stringify(body) }),
+  deleteProject: (projectId: string) =>
+    fetchJson<{ id: string; status: string }>(`/projects/${encodeURIComponent(projectId)}`, {
+      method: 'DELETE',
+    }),
 
   assets: (projectId?: string) =>
     fetchJson<any[]>(`/assets${projectId ? `?project_id=${projectId}` : ''}`),
@@ -138,6 +142,74 @@ export const api = {
   scanStatus: (scanId: string) => fetchJson<any>(`/scans/${scanId}/status`),
 
   auditLogs: () => fetchJson<any[]>('/audit-logs'),
+
+  // Evidence and management foundation
+  evidence: (projectId?: string) =>
+    fetchJson<any[]>(`/evidence${projectId ? `?project_id=${projectId}` : ''}`),
+  createEvidence: (body: any) =>
+    fetchJson<any>('/evidence', { method: 'POST', body: JSON.stringify(body) }),
+  vexAssessments: () => fetchJson<any[]>('/sbom/vex'),
+  createVex: (body: any) =>
+    fetchJson<any>('/sbom/vex', { method: 'POST', body: JSON.stringify(body) }),
+  approveVex: (vexId: string, reviewer: string) =>
+    fetchJson<any>(`/sbom/vex/${vexId}/approve`, {
+      method: 'POST',
+      body: JSON.stringify({ reviewer }),
+    }),
+  releases: (assetId?: string) =>
+    fetchJson<any[]>(`/management/releases${assetId ? `?asset_id=${assetId}` : ''}`),
+  createRelease: (body: any) =>
+    fetchJson<any>('/management/releases', { method: 'POST', body: JSON.stringify(body) }),
+  scanTargets: (projectId?: string) =>
+    fetchJson<any[]>(`/management/scan-targets${projectId ? `?project_id=${projectId}` : ''}`),
+  createScanTarget: (body: any) =>
+    fetchJson<any>('/management/scan-targets', { method: 'POST', body: JSON.stringify(body) }),
+  protocolObservations: (projectId?: string) =>
+    fetchJson<any[]>(`/management/protocol-observations${projectId ? `?project_id=${projectId}` : ''}`),
+  createProtocolObservation: (body: any) =>
+    fetchJson<any>('/management/protocol-observations', { method: 'POST', body: JSON.stringify(body) }),
+  cryptoPolicies: (projectId?: string) =>
+    fetchJson<any[]>(`/management/crypto-policies${projectId ? `?project_id=${projectId}` : ''}`),
+  createCryptoPolicy: (body: any) =>
+    fetchJson<any>('/management/crypto-policies', { method: 'POST', body: JSON.stringify(body) }),
+  sbomQuality: (projectId?: string) =>
+    fetchJson<any[]>(`/sbom/quality${projectId ? `?project_id=${projectId}` : ''}`),
+  supplyChainRisk: (projectId?: string) =>
+    fetchJson<any[]>(`/sbom/supply-chain-risk${projectId ? `?project_id=${projectId}` : ''}`),
+  cryptoAgility: (projectId?: string) =>
+    fetchJson<any[]>(`/management/crypto-agility${projectId ? `?project_id=${projectId}` : ''}`),
+  dataFlows: (projectId?: string) =>
+    fetchJson<any[]>(`/management/data-flows${projectId ? `?project_id=${projectId}` : ''}`),
+  createMigrationValidation: (body: any) =>
+    fetchJson<any>('/management/migration-validations', { method: 'POST', body: JSON.stringify(body) }),
+  createNotificationPreference: (body: any) =>
+    fetchJson<any>('/management/notification-preferences', { method: 'POST', body: JSON.stringify(body) }),
+  bomSnapshots: (projectId?: string) =>
+    fetchJson<any[]>(`/xbom/bom-snapshots${projectId ? `?project_id=${projectId}` : ''}`),
+  createBomSnapshot: (body: any) =>
+    fetchJson<any>('/xbom/bom-snapshots', { method: 'POST', body: JSON.stringify(body) }),
+  compareBoms: (body: any) =>
+    fetchJson<any>('/xbom/bom-comparisons', { method: 'POST', body: JSON.stringify(body) }),
+  deployments: (assetId?: string) =>
+    fetchJson<any[]>(`/management/deployments${assetId ? `?asset_id=${assetId}` : ''}`),
+  createDeployment: (body: any) =>
+    fetchJson<any>('/management/deployments', { method: 'POST', body: JSON.stringify(body) }),
+  notificationPreferences: (projectId?: string) =>
+    fetchJson<any[]>(`/management/notification-preferences${projectId ? `?project_id=${projectId}` : ''}`),
+  complianceAssessments: (projectId?: string) =>
+    fetchJson<any[]>(`/management/compliance-assessments${projectId ? `?project_id=${projectId}` : ''}`),
+  integrationCapabilities: () =>
+    fetchJson<any>('/management/integration-capabilities'),
+  osvIntelligence: (ecosystem: string, name: string, version: string) =>
+    fetchJson<any>(`/sbom/intelligence/osv?ecosystem=${encodeURIComponent(ecosystem)}&name=${encodeURIComponent(name)}&version=${encodeURIComponent(version)}`),
+  epssIntelligence: (cve: string) =>
+    fetchJson<any>(`/sbom/intelligence/epss?cve=${encodeURIComponent(cve)}`),
+  kevIntelligence: () =>
+    fetchJson<any>('/sbom/intelligence/kev'),
+  queueReassessment: (body: any) =>
+    fetchJson<any>('/management/reassessment', { method: 'POST', body: JSON.stringify(body) }),
+  notificationDeliveries: (projectId?: string) =>
+    fetchJson<any[]>(`/management/notification-deliveries${projectId ? `?project_id=${projectId}` : ''}`),
 
   // Import / Export
   previewImport: (file: File) => {

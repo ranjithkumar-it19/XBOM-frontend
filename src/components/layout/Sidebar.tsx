@@ -41,6 +41,7 @@ const navGroups = [
     items: [
       { to: '/xbom/relationships', icon: Link2, label: 'Relationships' },
       { to: '/xbom/graph', icon: Waypoints, label: 'Relationship Graph' },
+      { to: '/xbom/management', icon: Shield, label: 'Management' },
       { to: '/remediation', icon: ListChecks, label: 'Remediation' },
     ],
   },

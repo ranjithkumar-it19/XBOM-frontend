@@ -18,6 +18,7 @@ import Remediation from './pages/Remediation';
 import Reports from './pages/Reports';
 import ImportExport from './pages/ImportExport';
 import Admin from './pages/admin/Admin';
+import XbomManagement from './pages/XbomManagement';
 
 function RequireAuth({ children }: { children: React.ReactNode }) {
   const { user, authLoading } = useApp();
@@ -59,6 +60,7 @@ export default function App() {
             <Route path="/cbom/pqc" element={<PqcReadiness />} />
             <Route path="/xbom/relationships" element={<Relationships />} />
             <Route path="/xbom/graph" element={<RelationshipGraph />} />
+            <Route path="/xbom/management" element={<XbomManagement />} />
             <Route path="/vendors" element={<Vendors />} />
             <Route path="/remediation" element={<Remediation />} />
             <Route path="/reports" element={<Reports />} />

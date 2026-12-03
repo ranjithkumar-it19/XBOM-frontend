@@ -95,31 +95,39 @@ export default function GenerateBom() {
   };
 
   return (
-    <div className="animate-fade-in">
+    <div className="mx-auto w-full max-w-5xl animate-fade-in py-0 sm:py-1">
       {/* Page Header */}
-      <div className="mb-5">
-        <div className="flex items-center gap-2">
-          <Cpu className="w-5 h-5 text-blue-600" />
-          <h1 className="text-xl font-bold text-slate-900">Generate BOM</h1>
+      <div className="mx-auto mb-3 max-w-2xl text-center">
+        <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-blue-100 bg-blue-50 text-blue-600">
+            <Cpu className="h-4 w-4" />
+          </div>
+          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-blue-600">
+            BOM Discovery
+          </p>
+          <span aria-hidden="true" className="h-4 w-px bg-slate-300" />
+          <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+            Generate BOM
+          </h1>
         </div>
-        <p className="text-xs text-slate-500 mt-0.5">
+        <p className="mx-auto mt-1.5 max-w-xl text-xs leading-5 text-slate-500 sm:text-sm">
           Launch SBOM, CBOM, or combined X-BOM discovery scans against authorized targets.
         </p>
       </div>
 
       {/* Professional Wizard Card */}
-      <div className="xbom-card max-w-2xl overflow-hidden">
+      <div className="xbom-card mx-auto w-full max-w-3xl overflow-hidden">
         {/* Stepper Header */}
-        <div className="bg-slate-50/80 border-b border-slate-200/80 px-6 py-4">
+        <div className="border-b border-slate-200/80 bg-slate-50/80 px-4 py-2 sm:px-8">
           <div className="flex items-center justify-between">
             {STEPS.map((s, idx) => {
               const isDone = step > s.id;
               const isActive = step === s.id;
               return (
-                <div key={s.id} className="flex items-center flex-1 last:flex-none">
-                  <div className="flex items-center gap-2">
+                <div key={s.id} className="flex min-w-0 flex-1 items-center last:flex-none">
+                  <div className="flex items-center gap-1.5 sm:gap-2">
                     <div
-                      className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-all ${
+                      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10px] font-bold transition-all sm:h-7 sm:w-7 sm:text-xs ${
                         isDone
                           ? 'bg-emerald-500 text-white shadow-sm shadow-emerald-500/20'
                           : isActive
@@ -130,7 +138,7 @@ export default function GenerateBom() {
                       {isDone ? <Check className="w-3.5 h-3.5" /> : s.id}
                     </div>
                     <span
-                      className={`text-xs font-semibold whitespace-nowrap ${
+                      className={`whitespace-nowrap text-[10px] font-semibold sm:text-xs ${
                         isDone
                           ? 'text-emerald-700'
                           : isActive
@@ -143,7 +151,7 @@ export default function GenerateBom() {
                   </div>
 
                   {idx < STEPS.length - 1 && (
-                    <div className="flex-1 mx-3 h-0.5 rounded-full bg-slate-200 overflow-hidden">
+                    <div className="mx-1 h-0.5 min-w-2 flex-1 overflow-hidden rounded-full bg-slate-200 sm:mx-3">
                       <div
                         className={`h-full transition-all duration-300 ${
                           step > s.id ? 'w-full bg-emerald-500' : 'w-0 bg-blue-600'
@@ -158,10 +166,10 @@ export default function GenerateBom() {
         </div>
 
         {/* Card Body */}
-        <div className="p-6">
+        <div className="p-4 sm:p-5">
           {/* Step 1: Project */}
           {step === 1 && (
-            <div className="space-y-5 animate-fade-in">
+            <div className="space-y-3 animate-fade-in">
               <div>
                 <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-2">
                   Target Workspace Project
@@ -190,20 +198,23 @@ export default function GenerateBom() {
               </div>
 
               {selectedProject && (
-                <div className="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5 text-xs text-slate-600 flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center flex-shrink-0">
+                <div className="flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50/50 p-3 text-xs text-slate-600">
+                  <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg border border-blue-100 bg-white text-blue-600 shadow-sm">
                     <FolderKanban className="w-4 h-4 text-blue-600" />
                   </div>
                   <div>
+                    <div className="mb-0.5 text-[10px] font-semibold uppercase tracking-wider text-blue-700">
+                      Selected project
+                    </div>
                     <div className="font-semibold text-slate-900">{selectedProject.name}</div>
-                    <div className="text-slate-500 mt-0.5 leading-relaxed">
+                    <div className="mt-1 leading-relaxed text-slate-500">
                       {selectedProject.description || 'Enterprise cybersecurity BOM workspace.'}
                     </div>
                   </div>
                 </div>
               )}
 
-              <div className="pt-4 border-t border-slate-100 flex justify-end">
+              <div className="pt-2 border-t border-slate-100 flex justify-end">
                 <button
                   type="button"
                   onClick={() => setStep(2)}
@@ -217,7 +228,7 @@ export default function GenerateBom() {
 
           {/* Step 2: Target */}
           {step === 2 && (
-            <div className="space-y-5 animate-fade-in">
+            <div className="space-y-3 animate-fade-in">
               <div>
                 <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-2">
                   Target Type
@@ -256,11 +267,13 @@ export default function GenerateBom() {
                   className="w-full px-3.5 py-2.5 bg-slate-50/70 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
                 />
                 <p className="text-[11px] text-slate-400 mt-1.5">
-                  Provide an authorized local path, container image URI, repository URL, or TLS host:port.
+                  {formData.target_type === 'Repository'
+                    ? 'Enter a backend-accessible local checkout or a public GitHub repository URL.'
+                    : 'Provide a backend-accessible target path or an authorized TLS host:port.'}
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+              <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
                 <button
                   type="button"
                   onClick={() => setStep(1)}
@@ -282,7 +295,7 @@ export default function GenerateBom() {
 
           {/* Step 3: Mode */}
           {step === 3 && (
-            <div className="space-y-5 animate-fade-in">
+            <div className="space-y-3 animate-fade-in">
               <div>
                 <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-2">
                   Select Discovery Mode
@@ -333,7 +346,7 @@ export default function GenerateBom() {
                 </span>
               </div>
 
-              <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+              <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
                 <button
                   type="button"
                   onClick={() => setStep(2)}

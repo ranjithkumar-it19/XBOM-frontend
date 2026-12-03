@@ -26,6 +26,7 @@ interface AppContextType {
   projects: ProjectItem[];
   selectedProjectId: string;
   setSelectedProjectId: (id: string) => void;
+  removeProject: (id: string) => void;
   refreshProjects: () => Promise<void>;
   globalSearch: string;
   setGlobalSearch: (q: string) => void;
@@ -50,6 +51,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
     } catch {
       // ignore if not authenticated yet
     }
+  };
+
+  const removeProject = (id: string) => {
+    setProjects((currentProjects) => currentProjects.filter((project) => project.id !== id));
   };
 
   useEffect(() => {
@@ -111,6 +116,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         projects,
         selectedProjectId,
         setSelectedProjectId,
+        removeProject,
         refreshProjects,
         globalSearch,
         setGlobalSearch,
